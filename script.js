@@ -9,8 +9,10 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {
     getFirestore,
+    collection,
     doc,
     getDoc,
+    getDocs,
     setDoc
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
@@ -72,6 +74,7 @@ let onlyBestsellers = false;
 let isSignUpMode = false;
 let currentUser = null;
 let cart = [];
+let inventory = {};
 let toastTimer;
 
 function showToast(message) {
@@ -81,6 +84,110 @@ function showToast(message) {
     toastTimer = setTimeout(() => {
         toast.classList.remove('show');
     }, 2500);
+}
+
+function getDefaultInventory() {
+    const defaults = {};
+    coffeeCards.forEach(card => {
+        defaults[card.dataset.id] = parseInt(card.dataset.stock, 10);
+    });
+    return defaults;
+}
+
+function getCartQty(id) {
+    const item = cart.find(entry => entry.id === id);
+    return item ? item.qty : 0;
+}
+
+function getRemainingStock(id) {
+    const stored = typeof inventory[id] === 'number' ? inventory[id] : 0;
+    return Math.max(0, stored - getCartQty(id));
+}
+
+function renderInventory() {
+    coffeeCards.forEach(card => {
+        const id = card.dataset.id;
+        const remaining = getRemainingStock(id);
+        const stockText = card.querySelector('.stockText');
+        const soldOutBadge = card.querySelector('.soldOutBadge');
+        const arrowBtn = card.querySelector('.arrowBtn');
+        const isSoldOut = remaining <= 0;
+
+        card.classList.toggle('sold-out', isSoldOut);
+        soldOutBadge.classList.toggle('hidden', !isSoldOut);
+        arrowBtn.disabled = isSoldOut;
+        stockText.textContent = isSoldOut ? 'Sold Out' : remaining + ' available';
+    });
+}
+
+async function loadInventory() {
+    const defaults = getDefaultInventory();
+    const savedLocal = localStorage.getItem('obsidians_inventory');
+    inventory = savedLocal ? { ...defaults, ...JSON.parse(savedLocal) } : { ...defaults };
+
+    if (isFirebaseReady && db) {
+        try {
+            const snap = await getDocs(collection(db, 'beans'));
+            if (snap.empty) {
+                for (const card of coffeeCards) {
+                    const id = card.dataset.id;
+                    await setDoc(doc(db, 'beans', id), {
+                        name: card.dataset.name,
+                        price: parseFloat(card.dataset.price),
+                        stock: inventory[id]
+                    });
+                }
+            } else {
+                snap.forEach(docSnap => {
+                    const data = docSnap.data();
+                    if (typeof data.stock === 'number') {
+                        inventory[docSnap.id] = data.stock;
+                    }
+                });
+                localStorage.setItem('obsidians_inventory', JSON.stringify(inventory));
+            }
+        } catch (error) {
+            console.log(error);
+        }
+    }
+
+    clampCartToInventory();
+    renderInventory();
+    renderCart();
+}
+
+async function saveBeanStock(id) {
+    localStorage.setItem('obsidians_inventory', JSON.stringify(inventory));
+    if (isFirebaseReady && db) {
+        const card = document.querySelector('.coffee-card[data-id="' + id + '"]');
+        try {
+            await setDoc(doc(db, 'beans', id), {
+                name: card ? card.dataset.name : id,
+                price: card ? parseFloat(card.dataset.price) : 0,
+                stock: inventory[id]
+            });
+        } catch (error) {
+            console.log(error);
+        }
+    }
+}
+
+function clampCartToInventory() {
+    let changed = false;
+    cart = cart
+        .map(item => {
+            const maxStock = typeof inventory[item.id] === 'number' ? inventory[item.id] : 0;
+            if (item.qty > maxStock) {
+                changed = true;
+                return { ...item, qty: maxStock };
+            }
+            return item;
+        })
+        .filter(item => item.qty > 0);
+
+    if (changed) {
+        saveCart();
+    }
 }
 
 function filterCoffees() {
@@ -167,6 +274,8 @@ async function loadCart() {
         const saved = localStorage.getItem(getLocalCartKey());
         cart = saved ? JSON.parse(saved) : [];
     }
+    clampCartToInventory();
+    renderInventory();
     renderCart();
 }
 
@@ -237,6 +346,7 @@ function renderCart() {
         incBtn.type = 'button';
         incBtn.className = 'qtyBtn';
         incBtn.textContent = '+';
+        incBtn.disabled = getRemainingStock(item.id) <= 0;
         incBtn.addEventListener('click', () => changeQty(item.id, 1));
 
         const removeBtn = document.createElement('button');
@@ -261,6 +371,11 @@ function renderCart() {
 }
 
 function addToCart(product) {
+    if (getRemainingStock(product.id) <= 0) {
+        showToast(product.name + ' is sold out');
+        return;
+    }
+
     const existing = cart.find(item => item.id === product.id);
     if (existing) {
         existing.qty += 1;
@@ -273,6 +388,7 @@ function addToCart(product) {
             qty: 1
         });
     }
+    renderInventory();
     renderCart();
     saveCart();
     showToast('Added ' + product.name + ' to cart');
@@ -282,16 +398,23 @@ function changeQty(id, delta) {
     const item = cart.find(entry => entry.id === id);
     if (!item) return;
 
+    if (delta > 0 && getRemainingStock(id) <= 0) {
+        showToast(item.name + ' is sold out');
+        return;
+    }
+
     item.qty += delta;
     if (item.qty <= 0) {
         cart = cart.filter(entry => entry.id !== id);
     }
+    renderInventory();
     renderCart();
     saveCart();
 }
 
 function removeFromCart(id) {
     cart = cart.filter(entry => entry.id !== id);
+    renderInventory();
     renderCart();
     saveCart();
 }
@@ -386,12 +509,13 @@ overlay.addEventListener('click', closePanels);
 
 clearCartBtn.addEventListener('click', function () {
     cart = [];
+    renderInventory();
     renderCart();
     saveCart();
     showToast('Cart cleared');
 });
 
-checkoutBtn.addEventListener('click', function () {
+checkoutBtn.addEventListener('click', async function () {
     if (cart.length === 0) {
         showToast('Your cart is empty');
         return;
@@ -401,7 +525,15 @@ checkoutBtn.addEventListener('click', function () {
         authStatus.textContent = 'Please sign in to place your order.';
         return;
     }
+
+    for (const item of cart) {
+        const currentStock = typeof inventory[item.id] === 'number' ? inventory[item.id] : 0;
+        inventory[item.id] = Math.max(0, currentStock - item.qty);
+        await saveBeanStock(item.id);
+    }
+
     cart = [];
+    renderInventory();
     renderCart();
     saveCart();
     closePanels();
@@ -489,6 +621,8 @@ bottomNavItems.forEach(item => {
         }
     });
 });
+
+loadInventory();
 
 if (isFirebaseReady && auth) {
     onAuthStateChanged(auth, async user => {
