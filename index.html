@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Obsidians Coffee</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="desktop-navbar">
+        <div class="nav-inner">
+            <a href="#coffee" class="desktop-logo">OBSIDIANS</a>
+
+            <nav class="navLinks">
+                <a href="#coffee" class="nav-link active" data-filter="all">Explore</a>
+                <a href="#coffee" class="nav-link" data-filter="single-origin">Single Origin</a>
+                <a href="#coffee" class="nav-link" data-filter="house-blends">House Blends</a>
+                <a href="#coffee" class="nav-link" data-filter="cold-brew">Cold Brew</a>
+                <a href="#coffee" class="nav-link" data-filter="specials">Specials</a>
+            </nav>
+
+            <div class="navActions">
+                <div class="searchBox">
+                    <svg class="searchIcon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7" stroke="#2B1D1A" stroke-width="1.8" />
+                        <path d="M16.5 16.5L21 21" stroke="#2B1D1A" stroke-width="1.8" stroke-linecap="round" />
+                    </svg>
+                    <input type="text" id="searchInput" placeholder="Search" aria-label="Search coffee">
+                </div>
+
+                <button type="button" id="bestsellerFilter" class="bestsellerBtn">BESTSELLER</button>
+
+                <button type="button" id="openCartBtn" class="cartBtn" aria-label="Open shopping cart">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M3 5H6L8.5 15H18.5L21 8H7" stroke="#2B1D1A" stroke-width="1.8" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <circle cx="10" cy="19" r="1.5" fill="#2B1D1A" />
+                        <circle cx="17" cy="19" r="1.5" fill="#2B1D1A" />
+                    </svg>
+                    <span id="desktopCartCount" class="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <header class="mobile-topbar">
+        <button type="button" id="menuToggle" class="menuBtn" aria-label="Toggle menu">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 7H20M4 12H20M4 17H20" stroke="#F9F6F0" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+        </button>
+
+        <a href="#coffee" class="mobile-logo">OBSIDIANS</a>
+
+        <button type="button" id="mobileBestsellerFilter" class="mobile-bestsellerBtn">BESTSELLER</button>
+    </header>
+
+    <nav id="mobileMenu" class="mobile-drawer">
+        <a href="#coffee" class="mobile-nav-link active" data-filter="all">Explore</a>
+        <a href="#coffee" class="mobile-nav-link" data-filter="single-origin">Single Origin</a>
+        <a href="#coffee" class="mobile-nav-link" data-filter="house-blends">House Blends</a>
+        <a href="#coffee" class="mobile-nav-link" data-filter="cold-brew">Cold Brew</a>
+        <a href="#coffee" class="mobile-nav-link" data-filter="specials">Specials</a>
+    </nav>
+
+    <div class="page-container">
+        <main class="main-content">
+            <section class="user-header">
+                <button type="button" id="backBtn" class="backBtn">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M15 6L9 12L15 18" stroke="#2B1D1A" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                    <span>Back</span>
+                </button>
+
+                <div class="welcomeRow">
+                    <p id="welcomeText" class="welcomeText">Welcome, Guest!</p>
+                    <div class="profileActions">
+                        <button type="button" id="authActionBtn" class="signoutBtn">SIGN IN</button>
+                        <div id="profileAvatar" class="profileAvatar hidden" aria-hidden="true">J</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mobile-title">
+                <h1>Single Origin</h1>
+                <p>LIGHT ROAST &bull; SINGLE ORIGIN</p>
+            </section>
+
+            <section class="hero">
+                <div class="heroText">
+                    <h1>15% Off Light Roast</h1>
+                    <p>Bright, floral, and crisp citrus notes &mdash; freshly roasted to order</p>
+                    <button type="button" id="shopLightRoast" class="shopBtn">Shop Light Roast</button>
+                </div>
+                <div class="heroImg" role="img" aria-label="Freshly roasted light roast coffee beans"></div>
+            </section>
+
+            <section id="coffee" class="coffee-section">
+                <h2 class="desktop-heading">Explore Our Coffee</h2>
+
+                <div class="filterPills">
+                    <button type="button" class="filter-pill active" data-filter="all">All</button>
+                    <button type="button" class="filter-pill" data-filter="light">Light Roast</button>
+                    <button type="button" class="filter-pill" data-filter="medium">Medium Roast</button>
+                    <button type="button" class="filter-pill" data-filter="dark">Dark Roast</button>
+                    <button type="button" class="filter-pill" data-filter="single-origin">Single Origin</button>
+                    <button type="button" class="filter-pill" data-filter="house-blends">House Blends</button>
+                    <button type="button" class="filter-pill" data-filter="cold-brew">Cold Brew</button>
+                </div>
+
+                <div class="coffeeGrid">
+                    <article class="coffee-card" data-id="ethiopia-yirgacheffe" data-name="Ethiopia Yirgacheffe"
+                        data-notes="Jasmine & bright citrus" data-price="18.99" data-image="./Assets/Asset1.png"
+                        data-category="single-origin" data-roast="light" data-bestseller="true">
+                        <div class="cardImgWrap">
+                            <img src="./Assets/Asset1.png" alt="Ethiopia Yirgacheffe coffee">
+                            <span class="badge">BESTSELLER</span>
+                        </div>
+                        <div class="cardBody">
+                            <h3>Ethiopia Yirgacheffe</h3>
+                            <p class="notes">Jasmine &amp; bright citrus</p>
+                            <div class="cardFooter">
+                                <span class="price">$18.99</span>
+                                <button type="button" class="arrowBtn" aria-label="Add Ethiopia Yirgacheffe to cart">
+                                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                        <path d="M5 12H19M13 6L19 12L13 18" stroke="#F9F6F0" stroke-width="1.8"
+                                            stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="coffee-card" data-id="colombia-huila" data-name="Colombia Huila"
+                        data-notes="Sweet apricot & honey" data-price="16.99" data-image="./Assets/Asset2.png"
+                        data-category="house-blends" data-roast="medium" data-bestseller="false">
+                        <div class="cardImgWrap">
+                            <img src="./Assets/Asset2.png" alt="Colombia Huila coffee">
+                        </div>
+                        <div class="cardBody">
+                            <h3>Colombia Huila</h3>
+                            <p class="notes">Sweet apricot &amp; honey</p>
+                            <div class="cardFooter">
+                                <span class="price">$16.99</span>
+                                <button type="button" class="arrowBtn" aria-label="Add Colombia Huila to cart">
+                                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                        <path d="M5 12H19M13 6L19 12L13 18" stroke="#F9F6F0" stroke-width="1.8"
+                                            stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="coffee-card" data-id="costa-rica-tarrazu" data-name="Costa Rica Tarrazú"
+                        data-notes="Green apple & cane" data-price="17.49" data-image="./Assets/Asset3.png"
+                        data-category="cold-brew" data-roast="light" data-bestseller="false">
+                        <div class="cardImgWrap">
+                            <img src="./Assets/Asset3.png" alt="Costa Rica Tarrazú coffee">
+                        </div>
+                        <div class="cardBody">
+                            <h3>Costa Rica Tarraz&uacute;</h3>
+                            <p class="notes">Green apple &amp; cane</p>
+                            <div class="cardFooter">
+                                <span class="price">$17.49</span>
+                                <button type="button" class="arrowBtn" aria-label="Add Costa Rica Tarrazú to cart">
+                                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                        <path d="M5 12H19M13 6L19 12L13 18" stroke="#F9F6F0" stroke-width="1.8"
+                                            stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="coffee-card" data-id="rwanda-bourbon" data-name="Rwanda Bourbon"
+                        data-notes="Honey, peach & floral" data-price="17.99" data-image="./Assets/Asset4.png"
+                        data-category="single-origin" data-roast="dark" data-bestseller="false">
+                        <div class="cardImgWrap">
+                            <img src="./Assets/Asset4.png" alt="Rwanda Bourbon coffee">
+                        </div>
+                        <div class="cardBody">
+                            <h3>Rwanda Bourbon</h3>
+                            <p class="notes">Honey, peach &amp; floral</p>
+                            <div class="cardFooter">
+                                <span class="price">$17.99</span>
+                                <button type="button" class="arrowBtn" aria-label="Add Rwanda Bourbon to cart">
+                                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                        <path d="M5 12H19M13 6L19 12L13 18" stroke="#F9F6F0" stroke-width="1.8"
+                                            stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="coffee-card" data-id="kenya-aa-nyeri" data-name="Kenya AA Nyeri"
+                        data-notes="Berry & crisp lime" data-price="19.49" data-image="./Assets/Asset5.png"
+                        data-category="specials" data-roast="light" data-bestseller="false">
+                        <div class="cardImgWrap">
+                            <img class="crop-top" src="./Assets/Asset5.png" alt="Kenya AA Nyeri coffee">
+                        </div>
+                        <div class="cardBody">
+                            <h3>Kenya AA Nyeri</h3>
+                            <p class="notes">Berry &amp; crisp lime</p>
+                            <div class="cardFooter">
+                                <span class="price">$19.49</span>
+                                <button type="button" class="arrowBtn" aria-label="Add Kenya AA Nyeri to cart">
+                                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                        <path d="M5 12H19M13 6L19 12L13 18" stroke="#F9F6F0" stroke-width="1.8"
+                                            stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="coffee-card" data-id="panama-geisha" data-name="Panama Geisha"
+                        data-notes="Bergamot & white tea" data-price="22.99" data-image="./Assets/Asset6.png"
+                        data-category="specials" data-roast="medium" data-bestseller="false">
+                        <div class="cardImgWrap">
+                            <img class="crop-top" src="./Assets/Asset6.png" alt="Panama Geisha coffee">
+                        </div>
+                        <div class="cardBody">
+                            <h3>Panama Geisha</h3>
+                            <p class="notes">Bergamot &amp; white tea</p>
+                            <div class="cardFooter">
+                                <span class="price">$22.99</span>
+                                <button type="button" class="arrowBtn" aria-label="Add Panama Geisha to cart">
+                                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                        <path d="M5 12H19M13 6L19 12L13 18" stroke="#F9F6F0" stroke-width="1.8"
+                                            stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <p id="emptyState" class="empty-state">No coffees match your search.</p>
+            </section>
+        </main>
+    </div>
+
+    <div id="overlay" class="overlay"></div>
+
+    <aside id="cartDrawer" class="cart-drawer" aria-label="Shopping cart">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button type="button" id="closeCartBtn" class="closeBtn" aria-label="Close cart">&times;</button>
+        </div>
+
+        <div id="cartItems" class="cart-items"></div>
+
+        <div class="cart-footer">
+            <div class="cart-total-row">
+                <span>Subtotal</span>
+                <span id="cartSubtotal">$0.00</span>
+            </div>
+            <button type="button" id="checkoutBtn" class="checkoutBtn">Checkout</button>
+            <button type="button" id="clearCartBtn" class="clearCartBtn">Clear Cart</button>
+        </div>
+    </aside>
+
+    <div id="authModal" class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+        <div class="auth-header">
+            <h2 id="authTitle">Sign In</h2>
+            <button type="button" id="closeAuthBtn" class="closeBtn" aria-label="Close sign in">&times;</button>
+        </div>
+
+        <form id="authForm" class="auth-form">
+            <input type="text" id="authName" name="displayName" placeholder="Full Name" class="hidden">
+            <input type="email" id="authEmail" name="email" placeholder="Email Address" required>
+            <input type="password" id="authPassword" name="password" placeholder="Password" minlength="6" required>
+            <button type="submit" id="authSubmitBtn" class="authSubmitBtn">Sign In</button>
+            <p id="authStatus" class="auth-status"></p>
+        </form>
+
+        <button type="button" id="toggleAuthMode" class="authToggleBtn">Need an account? Sign Up</button>
+    </div>
+
+    <nav class="bottom-navbar" aria-label="Mobile navigation">
+        <button type="button" class="bottom-nav-item active" data-tab="Home">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M3 10.5L12 3L21 10.5V20H14.5V14H9.5V20H3V10.5Z" stroke="#F9F6F0" stroke-width="1.5"
+                    stroke-linejoin="round" />
+            </svg>
+            <span>Home</span>
+        </button>
+
+        <button type="button" class="bottom-nav-item" data-tab="Orders">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M6 7H18L19 20H5L6 7Z" stroke="#F9F6F0" stroke-width="1.5" stroke-linejoin="round" />
+                <path d="M9 7V6C9 4.3 10.3 3 12 3C13.7 3 15 4.3 15 6V7" stroke="#F9F6F0" stroke-width="1.5" />
+            </svg>
+            <span>Orders</span>
+        </button>
+
+        <button type="button" id="mobileCartTab" class="bottom-nav-item" data-tab="Cart">
+            <div class="nav-icon-wrap">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M3 5H6L8.5 15H18.5L21 8H7" stroke="#F9F6F0" stroke-width="1.5" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    <circle cx="10" cy="19" r="1.5" fill="#F9F6F0" />
+                    <circle cx="17" cy="19" r="1.5" fill="#F9F6F0" />
+                </svg>
+                <span id="mobileCartCount" class="mobileCartBadge">0</span>
+            </div>
+            <span>Cart</span>
+        </button>
+
+        <button type="button" id="mobileProfileTab" class="bottom-nav-item" data-tab="Profile">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="8" r="4" stroke="#F9F6F0" stroke-width="1.5" />
+                <path d="M5 20C5 16.5 8 14 12 14C16 14 19 16.5 19 20" stroke="#F9F6F0" stroke-width="1.5"
+                    stroke-linecap="round" />
+            </svg>
+            <span>Profile</span>
+        </button>
+    </nav>
+
+    <div id="selectionToast" class="toast"></div>
+
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
